@@ -1,0 +1,61 @@
+<script>
+let harga = 5000;
+let totalPendapatan = 0;
+let pembeliDiskonKecil = 0;
+let pembeliDiskonBesar = 0;
+
+let dataPembelian = [];
+
+let jumlahPembeli = parseInt(prompt("Masukkan jumlah pembeli:"));
+
+for (let i = 1; i <= jumlahPembeli; i++) {
+  console.log(`\n PEMBELI KE-${i} `);
+
+  let jumlahBarang = parseInt(prompt(`Jumlah barang pembeli ke-${i}:`));
+  let totalHarga = 0;
+  let jenisDiskon = "Tidak ada diskon";
+
+  if (jumlahBarang <= 100) {
+    totalHarga = jumlahBarang * harga;
+  } 
+  else if (jumlahBarang <= 200) {
+    let diskon100 = 100 * harga * 0.05;
+    let diskonSisa = (jumlahBarang - 100) * harga * 0.15;
+
+    totalHarga = (jumlahBarang * harga) - (diskon100 + diskonSisa);
+    pembeliDiskonKecil++;
+    jenisDiskon = "Diskon kecil (5% - 15%)";
+  } 
+  else {
+    let diskon100Pertama = 100 * harga * 0.07;
+    let diskon100Kedua = 100 * harga * 0.17;
+    let diskonSisa = (jumlahBarang - 200) * harga * 0.27;
+
+    totalHarga =
+      (jumlahBarang * harga) -
+      (diskon100Pertama + diskon100Kedua + diskonSisa);
+
+    pembeliDiskonBesar++;
+    jenisDiskon = "Diskon besar (7% - 27%)";
+  }
+
+  dataPembelian.push({
+    pembeli: i,
+    jumlahBarang: jumlahBarang,
+    totalBayar: totalHarga,
+    diskon: jenisDiskon
+  });
+
+  totalPendapatan += totalHarga;
+}
+
+let rataRata = totalPendapatan / jumlahPembeli;
+
+console.log("Total pendapatan :", totalPendapatan);
+console.log("Rata-rata pendapatan :", rataRata);
+console.log("Diskon kecil:",  pembeliDiskonKecil);
+console.log("Diskon besar :", pembeliDiskonBesar);
+
+console.table(dataPembelian);
+
+</script>
